@@ -19,11 +19,7 @@ When you release the button, playback speed returns to normal. This is useful fo
 
 ### Automatic Installation (Recommended)
 
-You can use the following one-liner commands to automatically download and install the plugin for your system.
-
-**Heads up!** For these automatic installers to work, the pre-compiled plugin binaries (`.dll`, `.dylib`, `.so`) **must be available** at the specified GitHub raw content URLs. This usually means either:
-1.  **Committing the `build/` directory** directly to your repository (make sure it's not ignored by `.gitignore`!). This is generally suitable for smaller projects or testing.
-2.  **Creating a GitHub Release** and uploading the binaries as assets. If you choose this, remember to update the `REPO_URL` variable inside the respective installer scripts to point to your release assets.
+The one-line installers download prebuilt binaries from the latest [GitHub Release](../../releases/latest) (built automatically via GitHub Actions). On Linux, the installer also detects Ubuntu/Debian `t64` ABI vs standard ABI and verifies that VLC loads the plugin.
 
 #### For Linux 🐧
 
@@ -93,14 +89,14 @@ Once installed, follow these steps to activate and configure the plugin in VLC:
 2.  Go to **Tools -> Preferences** (or `VLC -> Preferences` on macOS).
 3.  At the bottom left, set **Show settings** to **All**.
 4.  In the left sidebar, navigate to **Interface -> Control Interfaces**.
-5.  Check the box for **Speed Hold**.
+5.  Check the box for **Pause/Speed Hold** (or **Speed Hold**).
 6.  In the left sidebar, navigate to **Video -> Filters**.
-7.  Check the box for **Speed Hold**.
-8.  Still under **Video -> Filters**, expand the section and click on **Speed Hold** to access its specific settings.
-9.  Configure your desired **Fast Forward Speed** (default is 3.0x) and choose the **Mouse Button** you want to use for activation.
+7.  Check the box for **Pause/Speed Hold** (or **Speed Hold**).
+8.  Still under **Video -> Filters**, expand the section and click on **Pause/Speed Hold** to access its specific settings.
+9.  Configure your desired **Acceleration rate** (default is `2.0x`), choose the **Mouse button** (`Left`, `Middle`, or `Right`), and optionally customize the **Previous subtitle hotkey** (`Alt+,`) and **Next subtitle hotkey** (`Alt+.`).
 10. **Save** your changes and **restart VLC** one more time for the settings to take full effect.
 
-Now, play any video and experiment with holding down your chosen mouse button to experience the speed hold!
+Now, play any video and hold down your chosen mouse button to speed up (or click to pause/play). When an external subtitle file (`.srt`, `.vtt`, `.ass`, or `.ssa`) is loaded or present alongside the video, press `Alt+,` to jump to the previous subtitle (or replay the current line if more than 1.5s into it) and `Alt+.` to jump to the next subtitle.
 
 ## ❓ Troubleshooting
 

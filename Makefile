@@ -8,7 +8,7 @@ INSTALL = install
 CFLAGS = -g0 -O3 -Wall -Wextra -std=gnu11 -fPIC -fdiagnostics-color
 CPPFLAGS = -DPIC -I. -Isrc -DMODULE_STRING=\"speed_hold\"
 LDFLAGS =
-SOURCES = src/speed_hold.c src/osd.c src/playback.c
+SOURCES = src/speed_hold.c src/hotkey_interface.c src/speed_filter.c src/speed_filter_mouse.c src/osd.c src/playback.c src/subtitle_cues.c src/subtitle_parser.c src/subtitle_loader.c src/subtitle_nav.c
 
 # Read version info from src/version.h
 VERSION_MAJOR_VAL := $(shell grep -m1 "VERSION_MAJOR" src/version.h | awk '{print $$3}')
@@ -16,7 +16,7 @@ VERSION_MINOR_VAL := $(shell grep -m1 "VERSION_MINOR" src/version.h | awk '{prin
 VERSION_PATCH_VAL := $(shell grep -m1 "VERSION_PATCH" src/version.h | awk '{print $$3}')
 VERSION_FULL_STR := "$(VERSION_MAJOR_VAL).$(VERSION_MINOR_VAL).$(VERSION_PATCH_VAL).0"
 
-.PHONY: all linux install uninstall clean mostlyclean win32 win64 macos
+.PHONY: all linux install uninstall clean mostlyclean win32 win64 macos test
 
 #
 # Default target: Linux
@@ -72,6 +72,11 @@ $(WIN_RES): packaging/windows/version.rc.in
 
 # --- Clean target additions for Windows ---
 clean:
-	rm -f -- $(LINUX_TARGET) $(MACOS_TARGET) libspeed_hold_plugin.dll $(SOURCES:%.c=%.o) $(WIN_RES) packaging/windows/version.rc
+	rm -f -- $(LINUX_TARGET) $(MACOS_TARGET) libspeed_hold_plugin.dll $(SOURCES:%.c=%.o) $(WIN_RES) packaging/windows/version.rc test_subtitle_parser
 
 mostlyclean: clean
+
+test:
+	$(CC) $(CFLAGS) -Isrc tests/test_subtitle_parser.c src/subtitle_cues.c src/subtitle_parser.c -o test_subtitle_parser
+	./test_subtitle_parser
+	rm -f test_subtitle_parser
